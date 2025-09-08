@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Midnight Boutique — Gothic & Medieval Fashion</title>
+  <!-- CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">MB</div>
+      <div>Midnight Boutique</div>
+    </div>
+
+    <nav class="menu">
+      <a href="#" class="active" onclick="go('home')">Home</a>
+      <a href="#" onclick="go('produk')">Produk</a>
+      <a href="#" onclick="go('kontak')">Kontak</a>
+    </nav>
+
+    <div class="right">
+      <div class="cart" onclick="go('keranjang')" title="Keranjang">
+        🛒 <span id="cartBadge" class="cart-badge">0</span>
+      </div>
+      <div class="hamburger" onclick="toggleMobile()">☰</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" data-page>
+  <div class="hero-inner">
+    <div>
+      <h1>Gothic & Medieval Fashion</h1>
+      <p>Koleksi lengkap dari kepala hingga kaki — mahkota, gaun velvet, boots platform, hingga jubah abad pertengahan. Dirancang untuk jiwa malam.</p>
+      <div class="actions">
+        <button class="btn" onclick="go('produk')">Belanja Sekarang</button>
+        <button class="btn btn-outline" onclick="go('kontak')">Butuh Bantuan?</button>
+      </div>
+    </div>
+    <div class="card-ghost"></div>
+  </div>
+</section>
+
+<main>
+  <!-- PRODUK -->
+  <section id="produk" class="page" data-page>
+    <h2>Katalog Produk</h2>
+    <div class="controls">
+      <div class="field" style="flex:1;min-width:280px">
+        🔎 <input id="searchInput" type="text" placeholder="Cari produk (contoh: boots, choker, cloak)..." />
+      </div>
+      <div class="field" style="width:220px">
+        🗂️ <select id="categoryFilter">
+          <option value="all">Semua Kategori</option>
+        </select>
+      </div>
+      <div class="field" style="width:180px">
+        ⛓️ <select id="sortSelect">
+          <option value="pop">Urutkan: Populer</option>
+          <option value="harga-asc">Harga Terendah</option>
+          <option value="harga-desc">Harga Tertinggi</option>
+        </select>
+      </div>
+    </div>
+    <div id="produkGrid" class="grid"></div>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="detail" class="page" data-page>
+    <div id="detailBox" class="detail"></div>
+    <div style="margin-top:14px">
+      <button class="btn btn-outline" onclick="go('produk')">← Kembali ke Produk</button>
+    </div>
+  </section>
+
+  <!-- KERANJANG -->
+  <section id="keranjang" class="page" data-page>
+    <h2>Keranjang Belanja</h2>
+    <div id="cartBox" class="cart-box">
+      <div id="cartItems"></div>
+      <div class="totals">
+        <div>Total Barang: <b id="totalItems">0</b></div>
+        <div>Total Harga: <b>Rp <span id="totalPrice">0</span></b></div>
+      </div>
+      <div class="cart-actions">
+        <button class="btn" onclick="go('checkout')">Checkout</button>
+        <button class="btn btn-outline" onclick="clearCart()">Kosongkan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout" class="page" data-page>
+    <h2>Informasi Pembeli & Pembayaran</h2>
+    <form id="checkoutForm">
+      <div class="row">
+        <input class="input" id="nama" placeholder="Nama Lengkap" required>
+        <input class="input" id="email" type="email" placeholder="Email" required>
+      </div>
+      <div class="row">
+        <input class="input" id="hp" placeholder="No HP / WhatsApp" required>
+        <input class="input" id="kota" placeholder="Kota/Kabupaten" required>
+      </div>
+      <textarea class="input" id="alamat" placeholder="Alamat Lengkap" required></textarea>
+
+      <label for="metode">Metode Pembayaran</label>
+      <select id="metode" class="input" required>
+        <option value="">-- Pilih Metode --</option>
+        <option>COD (Bayar di tempat)</option>
+        <option>Transfer Bank</option>
+        <option>E-Wallet (OVO, Dana, GoPay)</option>
+        <option>Mitra Agen (Indomaret, Alfamart)</option>
+        <option>Kartu Kredit/Debit</option>
+      </select>
+
+      <div class="cart-box" style="margin-top:12px">
+        <div style="font-weight:800;margin-bottom:6px">Ringkasan Pesanan</div>
+        <div id="summaryList" class="muted"></div>
+        <div class="totals">
+          <div>Total Barang: <b id="sumItems">0</b></div>
+          <div>Total Harga: <b>Rp <span id="sumPrice">0</span></b></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+        <button type="button" class="btn btn-outline" onclick="go('keranjang')">Kembali ke Keranjang</button>
+        <button class="btn" type="submit">Buat Pesanan</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="page" data-page>
+    <h2>Hubungi Kami</h2>
+    <form id="contactForm">
+      <div class="row">
+        <input class="input" placeholder="Nama" required>
+        <input class="input" type="email" placeholder="Email" required>
+      </div>
+      <textarea class="input" placeholder="Pesan" required></textarea>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn" type="submit">Kirim Pesan</button>
+      </div>
+    </form>
+
+    <div class="social-links">
+  <a href="https://www.instagram.com/yr_kiyowo31" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+  </a>
+  <a href="https://wa.me/6282130914829" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+  <a href="mailto:devanoskyzer@gmail.com">
+    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+  </a>
+</div>
+
+<style>
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  background-color: #5c0a1a;
+  padding: 15px;
+}
+
+.social-links a {
+  background: white;
+  border-radius: 50%;
+  width: 40px;   /* lebih kecil */
+  height: 40px;  /* lebih kecil */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.social-links a:hover {
+  transform: scale(1.1);
+}
+
+.social-links img {
+  width: 20px;   /* kecilin ikon */
+  height: 20px;
+}
+</style>
+
+    <div class="store-address">
+      <b>Alamat Toko:</b><br>
+      Jl. Malam Abadi No. 13, Cimahi, Jawa Barat
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2025 Midnight Boutique. Style of the night — all rights reserved.</div>
+    <div style="text-align:right"> midnightboutique.id</div>
+  </div>
+</footer>
+
+<!-- JavaScript eksternal -->
+<script src="script.js"></script>
+</body>
+</html>
